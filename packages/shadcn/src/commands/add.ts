@@ -26,6 +26,7 @@ import { logger } from "@/src/utils/logger"
 import { ensureRegistriesInConfig } from "@/src/utils/registries"
 import { spinner } from "@/src/utils/spinner"
 import { updateAppIndex } from "@/src/utils/update-app-index"
+import { recordInstalledItems } from "@/src/versioning/record"
 import { Command } from "commander"
 import prompts from "prompts"
 import { z } from "zod"
@@ -107,6 +108,10 @@ export const add = new Command()
 
         if (isUniversalRegistryItem(registryItem) && !isDryRun) {
           await addComponents(components, initialConfig, options)
+          await recordInstalledItems(components, initialConfig, {
+            action: "add",
+            silent: options.silent,
+          })
           return
         }
         if (
@@ -301,6 +306,12 @@ export const add = new Command()
       if (!initHasRun) {
         await addComponents(options.components, config, options)
       }
+
+      // Record pristine content as the merge base for `update`.
+      await recordInstalledItems(options.components, config, {
+        action: "add",
+        silent: options.silent,
+      })
 
       // If we're adding a single component and it's from the v0 registry,
       // let's update the app/page.tsx file to import the component.

@@ -7,11 +7,15 @@ import { docs } from "@/src/commands/docs"
 import { eject } from "@/src/commands/eject"
 import { info } from "@/src/commands/info"
 import { init } from "@/src/commands/init"
+import { log } from "@/src/commands/log"
 import { mcp } from "@/src/commands/mcp"
 import { migrate } from "@/src/commands/migrate"
 import { preset } from "@/src/commands/preset"
 import { registry } from "@/src/commands/registry"
+import { rollback } from "@/src/commands/rollback"
 import { search } from "@/src/commands/search"
+import { track } from "@/src/commands/track"
+import { update } from "@/src/commands/update"
 import { view } from "@/src/commands/view"
 import { Command } from "commander"
 
@@ -34,6 +38,10 @@ async function main() {
     .addCommand(init)
     .addCommand(apply)
     .addCommand(add)
+    .addCommand(update)
+    .addCommand(track)
+    .addCommand(log)
+    .addCommand(rollback)
     .addCommand(diff)
     .addCommand(docs)
     .addCommand(view)
